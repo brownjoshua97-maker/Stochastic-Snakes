@@ -1,0 +1,473 @@
+\documentclass[a4paper,12pt]{article}
+\input{preamble.tex} % please do not edit the margins of page sizes, etc.
+
+\title{Stochastic Differential Equations}
+\date{\today}
+\author{Student 1, Student 2, etc.}
+
+\begin{document}
+
+% The title page and declaration page do not count towards the 5-page limit
+
+\thispagestyle{empty}
+    \begin{titlepage}
+    	\begin{center}
+    		\includegraphics[scale=0.99]{images/durham-logo.pdf}
+    		\vspace{45mm}
+    		
+    		\Huge \textbf{An exploration of Stochastic Differential Equations and approximating them using numerical methods}
+    		
+    		\vspace{15mm}
+    		\large
+    		\begin{tabular}{r l}
+    			\textit{by} & Aidan Ward (Collingwood) \\
+    			            & Balint Miskolczy (St Hild and St Bede) \\
+    			            & Joshua Brown (Trevelyan) \\
+    			            & Robert Davison (St Hild and St Bede) \\[4mm]
+    			\textit{Supervisor} & Andrew Krause
+    		\end{tabular}
+    		\vspace{35mm}
+    		
+    		Computational Mathematics II Group Project Report
+    		\vspace{5mm}
+    		
+    		\today
+    	\end{center}
+    \end{titlepage}
+	\normalsize
+\thispagestyle{empty}
+
+    \begin{center}
+		\large\textbf{Plagiarism declaration}
+	\end{center}
+	\begin{quote}
+		This piece of work is a result of my own work and I have complied with the Department’s guidance on multiple submission and on the use of AI tools. Material from the work of others not involved in the project has been acknowledged, quotations and paraphrases suitably indicated, and all uses of AI tools have been declared.
+	\end{quote}
+	
+	We, \textbf{Balint, Robert, Josh and Aidan} confirm that we have read, understood, and have adhered to the plagiarism declaration above.
+	
+    \begin{center}
+		\large\textbf{AI Usage Declaration}
+	\end{center}
+
+    \begin{itemize}
+    \item ``Co-pilot (GPT-4) was used to edit and correct the code that produced Figure 1.''
+    \item ``Grammarly was used to enhance the writing style, grammar, and spelling of the report throughout.''
+\end{itemize}
+
+    \begin{center}
+		\large\textbf{Author Contribution Statement}
+	\end{center}
+
+    Robert, Josh, Balint and Aidan all jointly wrote and edited the final version of the report. All authors reviewed and ran all code and confirmed all final results presented herein. Aidan led on tasks 1 and 7. S1 and S2 led on tasks X and Y, S3 and S4 led on producing figures for tasks W and Z.
+
+    \begin{center}
+		\large\textbf{Link to GitHub Codebase}
+	\end{center}
+    All codes used to produce the analysis and results in this report can be found at our GitHub repository: \href{https://github.com/brownjoshua97-maker/Stochastic-Snakes}{https://github.com/brownjoshua97-maker/Stochastic-Snakes}.
+
+\newpage
+\color{blue}
+\paragraph{Research question.} How does $g(X)\,\mathrm{d}W$ change the long-time behaviour of $\mathrm{d}X = f(X)\,\mathrm{d}t$, and under what conditions does the numerical scheme reproduce that behaviour faithfully?
+
+\subsection{Introduction ($\sim$0.3 p)}
+\begin{itemize}
+  \item Model (1), the ODE limit $g = 0$, and the It\^o interpretation.
+  \item State the research question and the three test cases: $f = -\theta X$, $f = X - X^3$ with $g = c$, and $f = X - X^3$ with $g = cX$.
+\end{itemize}
+
+\subsection{Numerical methods (Q1, $\sim$0.8 p)}
+\begin{itemize}
+  \item Euler--Maruyama and Milstein schemes; definitions of strong and weak order.
+  \item Convergence test: a reference solution at fine $\Delta t$, with coarse paths built from the same Brownian increments, and order estimated from the log--log slope.
+  \item Fixed parameters: $\Delta t$, $T$, number of paths $M$ and seeds, each with a one-line justification.
+  \item \textbf{Figure 1:} strong and weak error against $\Delta t$.
+\end{itemize}
+
+\subsection{Linear drift: Ornstein--Uhlenbeck (Q2--Q3, $\sim$1.2 p)}
+\subsubsection{Long-time behaviour}
+Sample mean and variance against $t$, compared with the $f = 0$ case. \textbf{Figure 2.}
+
+\subsubsection{Numerical stability}
+Define stability (bounded second moment), measure variance against $\Delta t$, and give the estimated critical $\Delta t$ alongside the theoretical $2/\theta$. Explain why it is hard to resolve near the boundary. \textbf{Figure 3.}
+
+\subsection{Nonlinear drift: bistable system (Q4--Q6, $\sim$1.8 p)}
+\subsubsection{Deterministic case}
+Fixed points, linear stability, basins of attraction. \textbf{Figure 4:} trajectories for a range of $X(0)$.
+
+\subsubsection{Additive noise}
+Same seed with varying $X(0)$, then many seeds. Measure the stationary histogram, the mean switching time against $c$, and the dependence on $X(0)$. \textbf{Figure 5.}
+
+\subsubsection{Multiplicative noise}
+Same measurements, plus the explanation of why $X = 0$ cannot be crossed and how the behaviour depends on $c$. \textbf{Figure 6.}
+
+\subsection{Choice of scheme (Q7, $\sim$0.4 p)}
+\begin{itemize}
+  \item The Milstein correction is proportional to $gg'$, so it is zero for $g = c$ and nonzero for $g = cX$.
+  \item Back it up with a strong-order comparison for the case in Section~4.3.
+\end{itemize}
+
+\subsection{Conclusion ($\sim$0.3 p)}
+\begin{itemize}
+  \item Answer the research question in 3--4 sentences, one for each type of noise and one on numerical reliability.
+\end{itemize}
+
+\subsection*{Where this structure is weak}
+\begin{itemize}
+  \item \textbf{Six figures in 5 pages is too many} unless you use multi-panel figures. Plan the panels before anyone starts running simulations.
+  \item \textbf{Section 4 is the hardest.} Q5 and Q6 carry the most open-ended marks, and they get only about 1.8 pages between them. Cut Section 2 before you cut this.
+  \item \textbf{Lock the shared parameters early.} Fix $\theta$, $c$, $\Delta t$, $T$, $M$ and the seeds as a group before splitting the work, or the sections won't be comparable and the report won't read as one study.
+\end{itemize}
+\color{black}
+
+\newpage
+\setcounter{page}{1}
+% Supervisors may suggest particular section structures to suit their project tasks and specifications.
+
+\paragraph{Stochastic Differential Equations (SDEs).}
+A Stochastic Differential Equation is written in the form
+\begin{equation*}
+  \dd X(t) = f(X(t))\,\dd t + g(X(t))\,\dd W(t).
+\end{equation*}
+Where $dW(t)$ represents a random noise which affects the
+behaviour of our solution. Note that when $g(X(t)) = 0$, this
+equation reduces to the standard ODE, $\dd X(t) = f(X(t))\,\dd t$.
+
+This random noise is included through the random variable $W(t)$ which
+represents a standard Brownian motion; its most important property for this
+exploration is:
+\begin{equation} \label{brownian_definition}
+  \text{for } 0 \le s \le t \le T:\qquad
+  W(t) - W(s) \sim \sqrt{t-s}\; N(0,1).
+\end{equation}
+
+\paragraph{Euler--Maruyama method.}
+The Euler--Maruyama method is represented as:
+\begin{equation} \label{EM_equation}
+  X_j = X_{j-1} + f(X_{j-1})\,\Delta t + g(X_{j-1})\bigl(W(\tau_j) - W(\tau_{j-1})\bigr).
+\end{equation}
+
+\paragraph{Milstein's scheme}
+Truncating the
+It\^o--Taylor expansion we get:
+\begin{align*} 
+  X_j = X_{j-1} + \Delta t\, f(X_{j-1})
+    + g(X_{j-1})\bigl(W(\tau_j) - W(\tau_{j-1})\bigr)\\
+    + \tfrac{1}{2}\, g(X_{j-1})\, g'(X_{j-1})
+      \Bigl(\bigl(W(\tau_j) - W(\tau_{j-1})\bigr)^{2} - \Delta t\Bigr).
+\end{align*}
+
+\section{Orders of Convergence}
+
+\paragraph{Strong and Weak Orders of Convergence.}
+A numerical method to approximate an SDE is said to have a Strong/Weak Order of Convergence $\gamma$ if there exists a constant $C$ such that,
+for any fixed $\tau_n \in [0,T]$ and for $\Delta t$ sufficiently small,
+\begin{align*}
+  \textbf{Strong:}\quad & \E\bigl[\,|X_n - X(\tau_n)|\,\bigr] \le C\,\Delta t^{\gamma},\\
+  \textbf{Weak:}\quad   & \bigl|\,\E[p(X_n)] - \E[p(X(\tau_n))]\,\bigr| \le C\,\Delta t^{\gamma},
+\end{align*}
+where the weak bound holds for all sufficiently smooth functions $p$. We will
+take $p = X$ for the purposes of this exploration. For suitable $f$ and $g$,
+the Euler--Maruyama method has a Strong Order of Convergence of
+$\gamma = \tfrac{1}{2}$ and a Weak Order of Convergence of $\gamma = 1$.
+
+\paragraph{Which is easier to check with few simulations.}
+The Strong Order of Convergence corresponds to the average of the path-wise errors. The difference is computed individually by path so our numerical method and the actual solution will have the same Brownian increments. Therefore, the error
+created by the random element cancels out.
+
+Conversely, the Weak Order of Convergence corresponds to the error of the
+average paths. This represents the error created by the discretisation
+($\Delta t$) of our domain which is much smaller than the sampling error so is
+not directly observable when we only run a small number of simulations. The
+sampling error decays proportionally to $\dfrac{1}{\sqrt{M}}$ so we need many
+more simulations for this to become sufficiently small to observe the
+discretisation error.
+
+\paragraph{No analytical solution.}
+In the case that we do not have analytical solutions for the functions $f$ and
+$g$ we will not have a closed form reference solution which we used previously to
+measure the Strong and Weak Orders of Convergence. As the respective Orders of
+Convergence dictate how the error scales with respect to the step size
+($\Delta t$), we can instead use a simulation run with the same Brownian
+increments but with a much smaller timestep ($\delta t$).
+
+For the Strong Order of Convergence, we will therefore compute (for
+sufficiently small $\delta t \ll \Delta t$)
+\begin{align*}
+  \E\bigl[\,|X_{\Delta t} - X_{\delta t}|\,\bigr]
+    &= \E\bigl[\,|X_{\Delta t} - X(\tau_n) - (X_{\delta t} - X(\tau_n))|\,\bigr]
+      \quad\text{(by triangle inequality)}\\
+    &\le \E\bigl[\,|X_{\Delta t} - X(\tau_n)|\,\bigr]
+      + \E\bigl[\,|X_{\delta t} - X(\tau_n)|\,\bigr]
+     \le C\bigl(\Delta t^{\gamma} + \delta t^{\gamma}\bigr)
+     \approx C\,\Delta t^{\gamma}.
+\end{align*}
+For the weak order of convergence, we will be computing
+\begin{align*}
+  \bigl|\E[X_{\Delta t}] - \E[X_{\delta t}]\bigr|
+    &= \bigl|\bigl(\E[X_{\Delta t}] - \E[X(\tau_n)]\bigr)
+           - \bigl(\E[X_{\delta t}] - \E[X(\tau_n)]\bigr)\bigr|
+      \quad\text{(by triangle inequality)}\\
+    &\le \bigl|\E[X_{\Delta t}] - \E[X(\tau_n)]\bigr|
+      + \bigl|\E[X_{\delta t}] - \E[X(\tau_n)]\bigr|
+     \le C\bigl(\Delta t^{\gamma} + \delta t^{\gamma}\bigr)
+     \approx C\,\Delta t^{\gamma}.
+\end{align*}
+Therefore, we will be able to make approximations to the Strong and Weak Orders of
+Convergence.
+
+
+\section{Task 2}
+\subsection{Ornstein-Uhlenbeck process}
+Consider the case where $f(X) = -\theta X$ and $g(X) = c$ with $\theta > 0$ and $c > 0$ fixed. This defines an Ornstein-Uhlenbeck process.
+
+\begin{equation} \label{Q3_sde}
+    dX(t) = -\theta X dt + cdW(t)
+\end{equation}
+
+Substituting into the Euler-Maruyama method (Equation \eqref{EM_equation}) gives $X_j = (1-\theta \Delta t) X_{j-1} + c\,\Delta W_j$, $j= 1,2, \dots $. Iterating from $X_0$ gives
+\begin{equation} \label{Q3_em}
+    X_j = (1-\theta \Delta t)^j X_0 + c \sum_{k=1}^{j} (1-\theta \Delta t)^{j-k} \Delta W_k .
+\end{equation}
+
+with $\Delta t$ being the discrete time interval chosen, and $\Delta W= W(j \Delta t) - W((j-1) \Delta t)$.\\
+
+\\
+\subsection{Pure Brownian motion}
+Also, we have the case where $f(X) = 0$ and $g(X) = c$ with $c > 0$ fixed. This defines pure Brownian motion
+
+\begin{equation}
+dX(t) = c\,dW(t).
+\end{equation}
+Substituting into the Euler-Maruyama (Equation \eqref{EM_equation}) gives
+\begin{equation}
+X_j = X_{j-1} + c\,\Delta W_j, \qquad j = 1, 2, \dots
+\end{equation}
+
+and iterating from $X_0$ gives
+
+\begin{equation}
+X_j = X_0 + c\sum_{k=1}^{j} \Delta W_k.
+\end{equation}
+
+with $\Delta t$ being the discrete time interval chosen, and $\Delta W = W(j\Delta t) - W((j-1)\Delta t)$. By the definition of Brownian motion, each $\Delta W_j \sim N(0, \Delta t)$ and the increments are independent.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\linewidth]{work/Q2/IMG_1203.png}
+    \caption{A graph showing the numerical solutions when $f(X) = -\theta X$ vs $f(X) = 0$ for fixed $g(X) = c$. (The yellow line is simply $X(t) = 0$ to aid in the analysis below).}
+    \end{figure}
+
+The above plot shows the numerical solutions to the equation when $f(X)$ = $-\theta X$ vs $f(X)$ = 0 for $g(X)$ = c using the Euler-Maruyama method with $\theta = 1$, $c=0.5$, $X(0) = 2$, $\Delta t = 0.01$ and $T=40$.
+
+ In order to allow a fair comparison of the effect of the drift term, the same random numbers were used for both simulations.  A simulation time $T$ = 40 was chosen in order to allow the observation of the long-term behaviour of both processes.\\
+
+ Observing the blue curve, we can see that the solution initially decreases from $X(0) = 2$ because the negative drift term $-\theta X$ acts as a restoring force towards zero.  Then, from around $t=3$, the solution fluctuates around zero due to the stochastic noise, remaining within a relatively bounded range.  Over long time periods, the solution approaches a stationary distribution rather than converging to a fixed value \\
+
+ Observing the orange curve, we see that the solution starts at $X(0) = 2$ and immediately it fluctuates randomly due to the stochastic noise.  This is because, unlike the blue curve, there is no restoring drift term to pull the solution towards zero.  As a result of this, the solution can move further and further away from its initial value, so over large time periods, it increases indefinitely instead of approaching a constant.
+
+\section{Asymptotic Stability of EM solution of an Ornstein-Uhlenbeck process}
+\color{red}
+While examining the behaviour of stochastic differential equations, 
+
+
+Have a paragraph here connecting strong/weak orders of convergence (Task 1) and stability. \color{black}
+
+\subsection{Definition of asymptotic stability}
+Asymptotic stability is defined as a process where 
+\cite{higham_mean-square_2001}
+\begin{equation} \label{Q3_asymptotic_def}
+    \mathbb{P}\left( \lim_{t \to \infty} |X(t)| = 0 \right) = 1
+\end{equation}
+ 
+\paragraph{This does not hold for Ornstein-Uhlenbeck.} Suppose $X_j \to 0$ as $j \to \infty$. This implies that $\Delta W \to 0$. If $\Delta W \to 0$ we must have $\lim_{j \to \infty}\mathbb{P} (|\Delta W_j| > \epsilon) \to 0$ $\forall \epsilon > 0$. 
+
+However, we have $\Delta W \sim N(0, \Delta t)$ with every $\Delta W_j$ independent by Equation \eqref{brownian_definition}. This means that $\mathbb{P} (|\Delta W_j| > \epsilon)$ is independent of j (and is non zero), meaning it does not tend to $0$ as $j\to\infty$. Therefore, we \textbf{cannot} have $|X_j| \to 0$ for the Ornstein-Uhlenbeck process \eqref{Q3_sde} at any $\Delta t$. $\Box$
+
+\paragraph{Consequently, we adopt a different approach to stability.} Consider two time discrete approximation (like an EM approximation) with maximum step size $\Delta$, $Y^{\delta}$ and $\bar{Y}^{\delta}$, both starting at $t=t_0$ with values $Y^{\delta}_0$ and $\bar{Y}^{\delta}_0$ respectively. They use the same time-step $\delta$ as well as the same increments $\Delta W_n$ We will define \textit{stochastically numerically stable} time discrete approximation if for any finite interval $[t_0, T]$ there exists $\Delta_0>0$ such that $\forall$  $\epsilon>0$, $\delta \in (0, \Delta_0)$ \cite{kloeden_numerical_1992}
+
+\begin{equation}\label{q3_just_numerically_stable_def}
+    \lim_{\left|Y_0^{\delta} - \bar{Y}_0^{\delta}\right| \to 0} \;\sup_{t_0 \le t \le T}
+    P\left( \left| Y_{n_t}^{\delta} - \bar{Y}_{n_t}^{\delta} \right| \ge \epsilon \right) = 0.
+\end{equation}
+
+
+However, we wish to describe SDEs as $t\to\infty$, rather than in a finite interval. Therefore, define $Y^\delta$ as \textit{asymptotically numerically stable} for a given SDE if it is numerically stable (\eqref{q3_just_numerically_stable_def} holds) and there exists $\Delta_a>0$ such that for all $\epsilon>0$ and $\delta \in (0, \Delta_a)$
+\begin{equation} \label{q3_asymptotically_numerically_stable_def}
+    \lim_{\left|Y_0^{\delta} - \bar{Y}_0^{\delta}\right| \to 0}
+    \;\lim_{T \to \infty}
+    P\left( \sup_{t_0 \le t \le T} \left| Y_{n_t}^{\delta} - \bar{Y}_{n_t}^{\delta} \right| \ge \epsilon \right) = 0.
+\end{equation}
+
+\subsection{Asymptotic Numerical Stability of an Ornstein-Uhlenbeck process}
+For Equation \eqref{Q3_em_closed}, we have 
+\begin{equation} \notag
+    Y_{n+1}^\delta - \bar{Y}_{n+1}^\delta
+    = Y_n^\delta - \bar{Y}_n^\delta - \theta\left( Y_n^\delta - \bar{Y}_n^\delta \right)\delta
+   +c(\Delta W_n - \Delta W_n) 
+\end{equation}
+solving the recursion yields us
+\begin{equation} \notag
+    Y_{n+1}^\delta - \bar{Y}_{n+1}^\delta
+    = (1 - \theta\delta)^{n+1} \left( Y_0^\delta - \bar{Y}_0^\delta \right).
+\end{equation}
+
+
+Note that since both $Y^{\delta}$ and $\bar{Y}^{\delta}$ use the same increment $\Delta W_n$, the asymptotatic stability does \textit{not} depend on c. Define $e_n = Y^{\delta}_n -\bar{Y}^{\delta}_n$ (the 'error'). Then $e_{n+1} = (1-\theta \delta)e_n$ and by induction $|e_n| = |1-\theta \delta| ^n |e_0|$. This implies that for $|1-\theta \delta| < 1$, $\lim_{n\to\infty} e_n=0$.
+
+For $\delta < \Delta_a =\frac{2}{\theta}$ and $\epsilon > 0$, we obtain
+
+\begin{equation*}
+    \lim_{\left|Y_0^\delta - \bar{Y}_0^\delta\right| \to 0} \;
+    \lim_{T \to \infty}
+    \mathbb{P} \left( \sup_{t_0 \le t \le T} \left| Y_{{n_t}}^\delta - \bar{Y}_{{n_t}}^\delta \right| \ge \epsilon \right)
+    \le
+    \lim_{\left|Y_0^\delta - \bar{Y}_0^\delta\right| \to 0}
+    \mathbb{P} \left( \left| Y_0^\delta - \bar{Y}_0^\delta \right| \ge \epsilon \right) = 0 .
+\end{equation*}
+
+In the case that $\Delta t = \delta =\frac{2}{\theta}$, we have $|e_n| = (-1)^n |e_0| \leq |e_0|$. Therefore
+
+\begin{equation*}
+    \sup_{t_0<t\leq T} |e_n| =|e_0| = \left|Y_0^\delta - \bar{Y}_0^\delta\right| \implies \lim_{\left|Y_0^\delta - \bar{Y}_0^\delta\right| \to 0}
+    \mathbb{P} \left( \left| Y_0^\delta - \bar{Y}_0^\delta \right| \ge \epsilon \right) = 0.
+\end{equation*}
+
+In conclusion, we have asymptotic numerical stability for the Ornstein-Uhlenbeck process if for any $c>0$ 
+\begin{equation*}
+    \boxed{\Delta t \leq \tfrac{2}{\theta}}
+\end{equation*}
+
+
+
+
+
+
+\section{Q4}
+Consider the ODE $\frac{dX(t)}{dt} = X(t) - X^3(t)$. I will explain what happens to the solution for different initial values. The general solution to this can be shown to be $X(t) = \pm \frac{1}{\sqrt{Be^{-2t}+1}}$ where $B=\frac{1-X^2(0)}{X^2(0)}$ is a constant which depends on the initial value, X(0) for $X(0) \ne 0$. The sign of the solution is dependent by the sign of the initial condition $X(0)$. So if $X(0)>0$ then the solution $X(t)>0$ for all $t>0$ and similarly for $X(0)$ negative. 
+
+The equilibrium points occur when $\frac{dX(t)}{dt} = X(t) - X^3(t) = X(t) (1-X^2(t))=0$. Then for $X(0)=-1,0,1$, the solution X(t) stays constant as $\frac{dX(t)}{dt} =0$, so $X(t)=-1,0,1$ respectively. 
+
+For the stability of these equilibrium points consider, $f(X)=X-X^3$ and $f'(X)=1-3X^2$. At $X=-1$ and $X=1$, $f'(X)=-2<0$, meaning that both points are stable. However at $X=0$, $f'(X)=1>0$, which is unstable. Therefore, small changes from zero cause the solution to move towards either -1 or 1, depending on the sign of the initial condition.
+
+As $t \to \infty$, $e^{-2t} \to 0$ so $X(t) \to \pm1$, so in the long term for $x \ne 0$, the solution tends to either -1 or 1.
+
+note: add that they are stable equilibrium
+
+For $X(0)<0$ the solution $X(t) \to -1$. 
+
+For $X(0)>0$ the solution $X(t) \to 1$.
+
+These can be shown in figure 2 which highlights that even a small change from 0 can cause the solution to tend towards either -1 or 1
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.49\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{work/Q4/Q4_fig.png}
+        \caption{A graph showing the solution to the ODE $\frac{dX(t)}{dt} = X(t) - X^3(t)$ for different initial conditions, X(0).}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.49\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{work/Q5/Q5_fig1.png}
+        \caption{A graph showing the solution to the SDE
+        $dX(t) = (X(t)-X^3(t))dt + \frac{1}{2}dW_t$
+        for different initial conditions, $X(0)$.}
+    \end{minipage}
+\end{figure}
+
+\section{Q5}
+If we now consider the SDE $dX(t) = (X(t)-X^3(t))dt + (c)dW(t)$, where $c$ is a fixed constant controlling the strength of the fluctuations, $W(t)$. We will explore how the solution changes as we vary the initial condition $X(0)$ and $c$. Then we can solve the SDE using the Euler-Maruyama method (Equation \eqref{EM_equation}) which gives:
+\begin{equation}
+    X_{i+1} = X_i + (X_i-X^3_i) \Delta t + c \Delta W_i
+\end{equation}
+where $\Delta W_i \sim N(0, \Delta t)$ so can be calculated by taking $N$ (number of time steps) random samples of a normal distribution with $\mu =0$ and $\sigma^2 = \Delta t$.
+To make the graphs reproducible we used a random seed of 20.
+For the first test, we varied $X(0)$ and fixed $c=0.5$. 
+\begin{figure}[H]
+    \centering
+    \begin{minipage}{0.49\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{work/Q5/Q5_fig2.png}
+        \caption{A graph showing the solution to the SDE $dX(t) = (X(t)-X^3(t))dt + (c)dW_t$ for different values of, c when $X(0)=1$.}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.49\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{work/Q5/Q5_fig3.png}
+        \caption{A graph showing the solution to the SDE $dX(t) = (X(t)-X^3(t))dt + \frac{1}{2}dW_t$ when $X(0)=0$ for different random seeds in the interval $500<t<550$.}
+    \end{minipage}
+\end{figure}
+
+
+As you can see in figure 3, the solutions $X(t)$ converges towards each other no matter the initial conditions, $X(0)$. This is because the value of $X(0)$ only describes the solution initially and then as time increases, the initial conditions become less significant. 
+Additionally the solution can cross 0 unlike the ODE (ref to Q4), due to the random fluctuations, $W(t)$.
+
+The effect of the fixed constant, c, can be seen below in figure 4.
+
+
+As stated earlier c controls the strength of the fluctuations. As you can see in figure 4, when c is small ($c=0.1$), the solution roughly stays close to the solution $X(t)=1$ which is an equilibrium point for the ODE (ref to Q4). As c increases, the magnitude of the fluctuations also increase meaning the solution is more likely to move between positive region and negative region, since the fluctuations allow the solution to cross $X(t)=0$. So as c increases, so does the frequency of switching between the positive and negative regions. 
+
+You can see this in figure 4, by the yellow line ($c=0.5$) staying in the negative region for a lot longer than the red ($c=1$) and blue ($c=1.5$) lines, which switch between the 2 regions more frequently. 
+
+In figure 5, we can see the long time behavior of 4 different realisations of the SDE with the same initial condition, $X(0)=0$ and noise strength, $c=0.5$. It can be seen that the solutions do not converge and fluctuate around $X=-1$ and $X=1$. Additionally the solutions switch between these 2 regions.
+
+Therefore in the long term, the probability distribution of the solution approaches a stationary distribution. This distribution is symmetric about zero, with higher probabilities around $X=-1$ and $X=1$.
+
+\section{Task 6}
+
+We now consider the case $f(X) = X - X^3$ and $g(X) = cX$, with $c > 0$ a fixed constant.  Here, the strength of the fluctuations is not only controlled by $c$ but also depends on $X(t)$.  This defines the SDE
+
+\begin{equation}
+dX(t) = (X(t) - X^3(t))\,dt + cX(t)\,dW(t).
+\end{equation}
+
+Substituting into the Euler-Maruyama method (Equation \eqref{EM_equation}) gives
+
+\begin{equation}
+X_{j} = X_{j-1} + (X_{j-1} - X_{j-1}^3)\Delta t + cX_{j-1}\Delta W_j, \qquad j = 1, 2, \dots
+\label{eq:t6em}
+\end{equation}
+
+where $\Delta W_j \sim N(0, \Delta t)$, as above in Q5. Here, the values of c are the same as the ones used in Task 5 (1.5, 1, 0.5, 0.1) with $X(0) = 1, \Delta t = 0.01$, $T = 40$ and a random seed of 20.  The same Brownian path was used for every value of $c$, so that differences between the curves are due only to changing the value of $c$.
+
+The effect of changing the fixed constant, c, can be seen below in figure 7.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\linewidth]{work/Q6/IMG_1225.png}
+    \caption{A graph showing the solution to the SDE $dX(t) = (X(t)-X^3(t))dt + cXdW_t$ for different values of c, when $X(0) = 1$.}
+    \end{figure}
+
+As you can see in figure 7, for small values of c (0.1 and 0.5), the solution stays relatively close to the ODE's stable equilibrium at $X=1$.  This is particularly evident from the purple line (c = 0.1) which almost appears completely flat and this is due to the fact that for such small values of c, the size of the fluctuations are small.
+We can also observe that when c is increased to 1 (orange line), the solution spends a long period near zero but eventually recovers.
+Finally, we can see that for c = 1.5 (blue line), the solution collapses to zero and stays there for the remainder of t.
+\\
+\\When $g(X) = c$ (as in Q5) the solutions cross zero and switch between the positive and negative regions.  However in this case, the solutions we see in figure 7 never cross zero, so a solution with a positive initial value (like $X(0) = 1$ here) stays positive throughout.
+
+Another difference is that in Q5, the noise always causes the solution to bounce back and fluctuate from zero but here, $X(t) = 0$ is a fixed point that the solution gets stuck at as shown by the blue $c = 1.5$ line.
+
+Furthermore, in Q5 the fluctuations are the same size everywhere but here we can see that as $X \rightarrow 0$, the fluctuations shrink in size.
+\\
+\\ These differences are mostly explained by the fact that the noise strength is proportional to $X$.
+To change sign, $X$ would have to pass through 0 but as $X$ gets close to 0, the noise shrinks in proportion meaning the solution can't be 'pushed across' the $X=0$ border.
+Also, at $X=0$, $f(0) = g(0) = 0$ which explains why the solution remains at zero when it reaches $X=0$.
+Finally, since the noise term is proportional to $X$, as $X$ decreases, so does the effect the noise has on the solution meaning the fluctuations get smaller the closer the solutions get to 0.
+
+\section{Task 7}
+
+
+The only choice of functions for which the Milstein scheme will
+make a difference are those with a non-zero derivative of $g(X)$, that being
+the combination of $f = X - X^{3}$ and $g = cX$. The other functions all have $g$ as a constant function so the derivative will be $0$. This scheme is
+advantageous as it has a strong order of convergence of $\gamma = 1$ compared
+to the Euler--Maruyama method which only has $\gamma = \tfrac{1}{2}$,
+therefore a larger timestep can be used without sacrificing accuracy. The weak order of convergence, however, is the same as Euler-Maruyama.
+
+
+\bibliographystyle{abbrv}
+\bibliography{references} % calls references stored in references.bib
+
+
+\end{document}
