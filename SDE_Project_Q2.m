@@ -3,7 +3,7 @@ rng(123)    % Ensures plot is the same every time code is ran to allow a fair co
 
 % Initial settings:
 dt = 0.01;            %timesteps
-T = 40;               %final time - chosen in order to allow the observation of the      long-term behaviour
+T = 40;               %final time - chosen in order to allow the observation of the long-term behaviour
 
 N = 4000; 
 
