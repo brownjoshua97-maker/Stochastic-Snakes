@@ -1,4 +1,6 @@
-%Code based on the Higham Paper, page 533, listing 5
+%Code based on the D. J. Higham. An Algorithmic Introduction to Numerical Simulation of Stochastic 
+% Differential Equations. SIAM Review, 43(3):525–546, Jan. 2001.
+% page 533, listing 5
 
 N = 2^12;
 T = 40;
@@ -31,7 +33,6 @@ end
 
 xlabel('Time, t');
 ylabel('X(t)');
-title('Solutions for g(X)=cX with different values of c');
 legend('c = 1.5','c = 1','c = 0.5', 'c = 0.1', 'Location','best');
 set(gca, 'FontSize', 22)
 grid on;
