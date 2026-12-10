@@ -33,7 +33,6 @@ plot(t, X_zero, 'LineWidth', 3, 'DisplayName',['X(t) =',num2str(0)]);
 
 xlabel('Time, t');
 ylabel('X(t)');
-title('Numerical Solutions for f(X) = -\theta X and f(X) = 0');
 legend('Location', 'Best', 'NumColumns', 3);
 grid on;
 set(gca,'FontSize', 22);
