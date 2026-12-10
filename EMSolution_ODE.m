@@ -11,7 +11,7 @@ end
 
 xlabel("Time, t");
 ylabel("X(t)");
-title("Solutions for different initial conditions");
+title("Solutions for g(X)=0, for different initial conditions");
 legend("Location", "northeast",  "NumColumns", 4);
 grid on;
 set(gca,'FontSize', 22);
