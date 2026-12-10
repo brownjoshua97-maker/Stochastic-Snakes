@@ -29,7 +29,7 @@ end
 
 xlabel('Time, t');
 ylabel('X(t)');
-title('Different initial conditions');
+title('Solutions for g(X)=0.5, for different initial conditions');
 legend('X(0) = -2','X(0) = -0.5','X(0) = 0','X(0) = 0.5','X(0) = 2', 'Location','best');
 set(gca, 'FontSize', 22)
 grid on;
@@ -55,7 +55,7 @@ end
 
 xlabel('Time, t');
 ylabel('X(t)');
-title('Different noise strengths');
+title('Solutions for g(X)=c for different values of c');
 legend('c = 1.5','c = 1','c = 0.5', 'c = 0.1', 'Location','best');
 set(gca, 'FontSize', 22)
 grid on;
@@ -93,7 +93,7 @@ end
 
 xlabel('Time, t');
 ylabel('X(t)');
-title('Solutions for different random seeds');
+title('Solutions for g(X)=0.5, for different random seeds');
 legend('Seed 20','Seed 21','Seed 22','Seed 23', 'Location','best');
 set(gca, 'FontSize', 22)
 ylim([-3.5,3.5])
